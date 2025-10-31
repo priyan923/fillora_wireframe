@@ -1,0 +1,162 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Fillora Wireframe</title>
+<style>
+  :root{
+    --bg:#f7f9fb; --card:#ffffff; --muted:#6b7280; --accent:#2563eb;
+    --radius:12px; --gap:18px; font-family:Inter, Arial, sans-serif;
+  }
+  body{margin:0; background:var(--bg); color:#0f172a;}
+  .app{max-width:1100px; margin:28px auto; padding:24px; display:grid; grid-template-columns: 320px 1fr 280px; gap:20px;}
+  header{grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
+  .logo{font-weight:700; font-size:20px;}
+  .subtitle{color:var(--muted); font-size:13px;}
+  .card{background:var(--card); border-radius:var(--radius); padding:16px; box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+  /* Left column */
+  .left .upload{display:flex; flex-direction:column; gap:10px;}
+  .upload .drop{border:2px dashed #d1d5db; padding:18px; border-radius:10px; text-align:center; color:var(--muted);}
+  .doc-list{margin-top:8px; display:flex; flex-direction:column; gap:8px;}
+  .doc-item{display:flex; align-items:center; gap:10px; padding:8px; border-radius:8px; background:#fbfdff; border:1px solid #eef2ff;}
+  .small{font-size:13px; color:var(--muted);}
+  /* Main column */
+  .main .progress{display:flex; gap:8px; align-items:center; margin-bottom:12px;}
+  .progress .pill{background:#eef2ff; padding:6px 10px; border-radius:999px; font-size:13px; color:#1e3a8a;}
+  .question-area{display:flex; gap:18px;}
+  .qa{flex:1; display:flex; flex-direction:column; gap:12px;}
+  .question{font-weight:600; font-size:16px;}
+  .suggestion{background:#fbfbff; border:1px dashed #e6edf8; padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;}
+  .controls{display:flex; gap:10px; align-items:center;}
+  .btn{padding:8px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:600;}
+  .btn-primary{background:var(--accent); color:white;}
+  .btn-ghost{background:transparent; border:1px solid #e6edf8; color:var(--muted);}
+  .voice{display:flex; gap:8px; align-items:center;}
+  .voice .mic{width:46px; height:46px; background:#fff0f6; border-radius:8px; display:flex; align-items:center; justify-content:center; border:1px solid #ffe4ef;}
+  .timeline{display:flex; gap:8px; flex-direction:column;}
+  .field-row{display:flex; justify-content:space-between; align-items:center; padding:10px; border-radius:8px; background:#fbfbfb; border:1px solid #f1f5f9;}
+  /* Right column */
+  .sidebar h4{margin:0 0 8px 0;}
+  .provenance{display:flex; flex-direction:column; gap:8px; max-height:360px; overflow:auto;}
+  .prov-item{padding:10px; border-radius:8px; background:#fff; border:1px solid #eef2ff;}
+  footer{grid-column:1/-1; margin-top:18px; text-align:center; color:var(--muted); font-size:13px;}
+  /* Responsive */
+  @media (max-width:980px){
+    .app{grid-template-columns: 1fr; padding:12px;}
+    header{flex-direction:column; align-items:flex-start; gap:8px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <div class="logo">Fillora</div>
+      <div class="subtitle">Empathetic AI Form Assistant</div>
+    </div>
+    <div class="small">Prototype wireframe • Idea submission</div>
+  </header>
+
+  <aside class="left card">
+    <div class="upload">
+      <div class="small">1. Upload documents</div>
+      <div class="drop">Drop image / PDF here or click to browse<br><span class="small">Accepted: Aadhaar, PAN, marksheet (jpg, png, pdf)</span></div>
+      <div class="doc-list">
+        <div class="doc-item"><strong>Aadhaar.jpg</strong><span class="small">Detected: Aadhaar • Confidence 92%</span></div>
+        <div class="doc-item"><strong>marksheet.pdf</strong><span class="small">Detected: Marksheet • Confidence 88%</span></div>
+      </div>
+    </div>
+    <div style="height:16px"></div>
+    <div class="card small">
+      <div style="font-weight:600; margin-bottom:8px;">Session Options</div>
+      <div class="small">Language: <strong>Hindi</strong></div>
+      <div class="small">Mode: <strong>Voice + Text</strong></div>
+      <div style="height:8px"></div>
+      <div class="small">Privacy: <strong>Zero-storage</strong></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="card">
+      <div class="progress"><div class="pill">Field 3 of 10</div><div class="small">Time: 00:01:34</div></div>
+      <div class="question-area">
+        <div class="qa">
+          <div class="question">What is your full name?</div>
+          <div class="suggestion">
+            <div>
+              <div style="font-weight:700">R. S. Adithan</div>
+              <div class="small">Source: Aadhaar.jpg • Confidence 94%</div>
+            </div>
+            <div class="controls">
+              <button class="btn btn-ghost">Edit</button>
+              <button class="btn btn-primary">Confirm</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; align-items:center; margin-top:8px;">
+            <div class="voice">
+              <div class="mic">Mic</div>
+              <div class="small">Speak answer</div>
+            </div>
+            <div class="small">Or type your response in the field below:</div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <input style="width:100%; padding:10px; border-radius:8px; border:1px solid #e6edf8;" placeholder="Type or paste response here"/>
+          </div>
+        </div>
+
+        <aside style="width:260px;">
+          <div style="font-weight:600; margin-bottom:8px;">Field History</div>
+          <div class="timeline">
+            <div class="field-row"><div>Full name</div><div class="small">Confirmed</div></div>
+            <div class="field-row"><div>Date of birth</div><div class="small">Suggested</div></div>
+            <div class="field-row"><div>Address</div><div class="small">Pending</div></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-weight:600">Autofill Preview</div>
+        <div class="small">Confidence threshold: 0.8</div>
+      </div>
+      <div style="height:12px"></div>
+      <div style="display:flex; gap:10px; flex-direction:column;">
+        <div class="field-row"><div>Full name</div><div>R. S. Adithan</div></div>
+        <div class="field-row"><div>Date of birth</div><div>12/07/2001</div></div>
+        <div class="field-row"><div>Address</div><div>Pending</div></div>
+      </div>
+      <div style="height:12px"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-ghost">Save Draft</button>
+        <button class="btn btn-primary">Next Field</button>
+      </div>
+    </div>
+
+  </main>
+
+  <aside class="sidebar card">
+    <h4>Extracted Data</h4>
+    <div class="provenance">
+      <div class="prov-item"><strong>Name:</strong><div class="small">R. S. Adithan (Aadhaar.jpg) • 94%</div></div>
+      <div class="prov-item"><strong>DOB:</strong><div class="small">12/07/2001 (Marksheet.pdf) • 88%</div></div>
+      <div class="prov-item"><strong>Address:</strong><div class="small">--</div></div>
+      <div class="prov-item"><strong>Source images:</strong><div class="small">aadhaar_crop_01.png</div></div>
+    </div>
+
+    <div style="height:12px"></div>
+    <div style="font-weight:600; margin-bottom:8px;">Accessibility</div>
+    <div class="small">Large text mode • High contrast • Audio prompts available</div>
+  </aside>
+
+  <footer class="small card">Prototype wireframe • Fillora — AI Form Assistant</footer>
+</div>
+</body>
+</html>
+
